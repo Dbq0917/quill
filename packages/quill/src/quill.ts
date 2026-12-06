@@ -6,6 +6,7 @@ import type {
   ExpandedQuillOptions,
   QuillOptions,
 } from './core.js';
+export { Autosave } from './core.js';
 
 import { AlignClass, AlignStyle } from './formats/align.js';
 import {

@@ -272,7 +272,17 @@ class Quill {
       });
       this.setContents(contents);
     }
+    const modules = Object.values(this.theme.modules) as {
+      restore?: () => boolean;
+      activate?: () => void;
+    }[];
+    modules.forEach((module) => {
+      module?.restore?.();
+    });
     this.history.clear();
+    modules.forEach((module) => {
+      module?.activate?.();
+    });
     if (this.options.placeholder) {
       this.root.setAttribute('data-placeholder', this.options.placeholder);
     }

@@ -20,12 +20,21 @@ import Clipboard from './modules/clipboard.js';
 import History from './modules/history.js';
 import Keyboard from './modules/keyboard.js';
 import Uploader from './modules/uploader.js';
+import AutosaveModule from './modules/autosave.js';
 import Delta, { Op, OpIterator, AttributeMap } from 'quill-delta';
 import Input from './modules/input.js';
 import UINode from './modules/uiNode.js';
 
 export { default as Module } from './core/module.js';
-export { Delta, Op, OpIterator, AttributeMap, Parchment, Range };
+export {
+  AutosaveModule as Autosave,
+  Delta,
+  Op,
+  OpIterator,
+  AttributeMap,
+  Parchment,
+  Range,
+};
 export type {
   Bounds,
   DebugLevel,
@@ -49,6 +58,14 @@ Quill.register({
   'modules/history': History,
   'modules/keyboard': Keyboard,
   'modules/uploader': Uploader,
+  'modules/autosave': AutosaveModule,
+  'modules/local-storage': AutosaveModule,
+  'modules/localStorage': AutosaveModule,
+  'modules/localstorage': AutosaveModule,
+  'modules/persistence': AutosaveModule,
+  'modules/persist': AutosaveModule,
+  'modules/draft': AutosaveModule,
+  'modules/drafts': AutosaveModule,
   'modules/input': Input,
   'modules/uiNode': UINode,
 });
