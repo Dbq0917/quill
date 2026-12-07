@@ -117,6 +117,7 @@ Quill.register(
 
 export {
   AttributeMap,
+  Annotation,
   Delta,
   Module,
   Op,

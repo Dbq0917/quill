@@ -20,11 +20,13 @@ import Clipboard from './modules/clipboard.js';
 import History from './modules/history.js';
 import Keyboard from './modules/keyboard.js';
 import Uploader from './modules/uploader.js';
+import AnnotationModuleImpl from './modules/annotation/index.js';
 import Delta, { Op, OpIterator, AttributeMap } from 'quill-delta';
 import Input from './modules/input.js';
 import UINode from './modules/uiNode.js';
 
 export { default as Module } from './core/module.js';
+export { AnnotationModuleImpl as Annotation };
 export { Delta, Op, OpIterator, AttributeMap, Parchment, Range };
 export type {
   Bounds,
@@ -49,6 +51,9 @@ Quill.register({
   'modules/history': History,
   'modules/keyboard': Keyboard,
   'modules/uploader': Uploader,
+  'modules/annotation': AnnotationModuleImpl,
+  'modules/annotations': AnnotationModuleImpl,
+  'modules/annotate': AnnotationModuleImpl,
   'modules/input': Input,
   'modules/uiNode': UINode,
 });
